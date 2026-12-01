@@ -1,11 +1,20 @@
 import { useEffect, useState } from 'react';
-import {BrowserRouter, Navigate, Route, Routes, useLocation} from 'react-router-dom';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
+
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 import { openAuthModal } from './redux/authSlice';
+
 import Home from './pages/Home';
 import Shop from './pages/Shop';
 import Cart from './pages/Cart';
@@ -19,6 +28,7 @@ import ProductDetails from './pages/productDetails';
 import FilterData from './pages/FilterData';
 import Profile from './pages/Profile';
 import ProfileLayout from './pages/ProfileLayout';
+
 import AdminRoute from './admin/components/AdminRoute';
 import AdminLayout from './admin/components/AdminLayout';
 import AdminLogin from './admin/pages/AdminLogin';
@@ -35,7 +45,7 @@ import AdminProfile from './admin/pages/AdminProfile';
 
 function LoginModalRoute() {
   const dispatch = useDispatch();
-  const user = useSelector(state => state.auth.user);
+  const user = useSelector((state) => state.auth.user);
   const location = useLocation();
 
   useEffect(() => {
@@ -58,7 +68,38 @@ function LoginModalRoute() {
 
 function AppContent({ order, setOrder }) {
   const location = useLocation();
+  const navigate = useNavigate();
+  const admin = useSelector((state) => state.admin?.admin);
   const isAdminPath = location.pathname.startsWith('/admin');
+
+  useEffect(() => {
+    if (admin?.role !== 'admin') {
+      return;
+    }
+
+    const addAdminHistoryEntry = () => {
+      window.history.pushState(
+        { adminDashboardGuard: true },
+        '',
+        window.location.href
+      );
+    };
+
+    // Add an entry so Back can be handled while the admin is signed in.
+    addAdminHistoryEntry();
+
+    const handleBrowserBack = () => {
+      // Restore an admin history entry, then show the dashboard.
+      addAdminHistoryEntry();
+      navigate('/admin', { replace: true });
+    };
+
+    window.addEventListener('popstate', handleBrowserBack);
+
+    return () => {
+      window.removeEventListener('popstate', handleBrowserBack);
+    };
+  }, [admin?.role, navigate]);
 
   return (
     <>
@@ -72,11 +113,10 @@ function AppContent({ order, setOrder }) {
         <Route path="/about" element={<About />} />
         <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/filter-data" element={<FilterData />} />
-           <Route path="/contact" element={<Contact />} />
+        <Route path="/contact" element={<Contact />} />
 
         {/* Customer-facing protected pages */}
         <Route element={<ProtectedRoute />}>
-       
           <Route path="/cart" element={<Cart />} />
           <Route path="/wishlist" element={<Wishlist />} />
 

@@ -959,6 +959,15 @@
       "quantity": 1,
       "image": "/src/assets/images/toy%20car.png",
       "id": "rKufGZimaVs"
+    },
+    {
+      "userId": "7DTE_Dy6FoE",
+      "productId": "3",
+      "name": "Polo T-shirt",
+      "price": 550,
+      "quantity": 1,
+      "image": "/src/assets/images/shirt.png",
+      "id": "MuHYbBqMTJ4"
     }
   ],
   "wishlist": [
@@ -1056,7 +1065,7 @@
       "userId": "7DTE_Dy6FoE",
       "createdAt": "2026-11-27T06:13:30.967Z",
       "id": "1Jrxs3LsD8M",
-      "status": "shipped"
+      "status": "delivered"
     },
     {
       "products": [
@@ -1100,6 +1109,40 @@
       "createdAt": "2026-11-27T06:15:12.039Z",
       "id": "q2LUtscOswA",
       "status": "delivered"
+    },
+    {
+      "products": [
+        {
+          "userId": "7DTE_Dy6FoE",
+          "productId": "3",
+          "name": "Polo T-shirt",
+          "price": 550,
+          "quantity": 1,
+          "image": "/src/assets/images/shirt.png",
+          "id": "MuHYbBqMTJ4"
+        },
+        {
+          "userId": "7DTE_Dy6FoE",
+          "productId": "5",
+          "name": "Zara Boot",
+          "price": 2299,
+          "quantity": 1,
+          "image": "/src/assets/images/boot1.png",
+          "id": "9oAR_urQqoU"
+        }
+      ],
+      "orderNumber": "ORD-1795851328882",
+      "shippingInformation": {
+        "address": "kailasam nivas, kallikudam ,perumugham road ,feroke kozhikode",
+        "city": "ramanattukara",
+        "zip": "673631"
+      },
+      "paymentMethod": "cod",
+      "totalPrice": 2849,
+      "userId": "7DTE_Dy6FoE",
+      "createdAt": "2026-11-28T07:35:28.882Z",
+      "id": "0U92Nk-t8As",
+      "status": "cancelled"
     }
   ],
   "categories": [
