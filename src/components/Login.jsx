@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 
 import { loginUser, closeAuthModal } from '../redux/authSlice';
+import { loginAdmin } from '../admin/redux/adminSlice';
 
 const Login = ({ openSignUp = () => {} }) => {
   const dispatch = useDispatch();
@@ -17,27 +18,40 @@ const Login = ({ openSignUp = () => {} }) => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (!email.trim() || !password) {
+    const normalizedEmail = email.trim();
+
+    if (!normalizedEmail || !password) {
       toast.error('Please enter your email and password.');
       return;
     }
 
     try {
       const loggedInUser = await dispatch(
-        loginUser({ email: email.trim(), password })
+        loginUser({ email: normalizedEmail, password })
       ).unwrap();
+
+      if (loggedInUser?.role === 'admin') {
+        await dispatch(
+          loginAdmin({ email: normalizedEmail, password })
+        ).unwrap();
+
+        dispatch(closeAuthModal());
+        toast.success('Login successful!');
+        navigate('/admin', { replace: true });
+        return;
+      }
 
       dispatch(closeAuthModal());
       toast.success('Login successful!');
 
-      if (loggedInUser?.role === 'admin') {
-        navigate('/admin', { replace: true });
-      } else if (location.pathname === '/login') {
+      if (location.pathname === '/login') {
         const destination = location.state?.from?.pathname || '/';
         navigate(destination, { replace: true });
       }
     } catch (error) {
-      toast.error(error || 'Login failed.');
+      toast.error(
+        typeof error === 'string' ? error : 'Login failed. Please try again.'
+      );
     }
   };
 
@@ -100,9 +114,7 @@ const Login = ({ openSignUp = () => {} }) => {
 
           <button
             type="button"
-            onClick={() =>
-              toast.info('Password recovery is not set up yet.')
-            }
+            onClick={() => toast('Password recovery is not set up yet.')}
             className="font-medium text-emerald-800 transition hover:text-emerald-600"
           >
             Forgot password?

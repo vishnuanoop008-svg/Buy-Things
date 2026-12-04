@@ -5,7 +5,7 @@ import {
   FaMapMarkerAlt,
   FaClock,
 } from 'react-icons/fa';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 
 import { submitContactMessage } from '../services/contactApi';
 

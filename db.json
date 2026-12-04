@@ -4,7 +4,7 @@
       "name": "Vishnu p",
       "email": "vishnuanoop008@gmail.com",
       "password": "12345678",
-      "id": "7DTE_Dy6FoE",
+      "id": "Vishnu",
       "blocked": false,
       "address": "kailasa nivas , kallikoodam perumugham road, feroke ,673631"
     },
@@ -19,8 +19,8 @@
       "name": "Anshid",
       "email": "anshid@gmail.com",
       "password": "12345678",
-      "id": "-m0FETpo9XQ",
-      "blocked": true
+      "id": "Anshi",
+      "blocked": false
     },
     {
       "name": "Fabis",
@@ -28,7 +28,7 @@
       "password": "12345678",
       "role": "customer",
       "blocked": false,
-      "id": "NU8hTSiwoNk"
+      "id": "Fabis"
     },
     {
       "name": "Fabis",
@@ -36,7 +36,7 @@
       "password": "12345678",
       "role": "customer",
       "blocked": false,
-      "id": "6MaJJ5jUj5M"
+      "id": "fabis"
     }
   ],
   "products": [
@@ -745,404 +745,268 @@
   ],
   "cart": [
     {
-      "userId": "7DTE_Dy6FoE",
-      "productId": "5",
-      "name": "Zara Boot",
-      "price": 2299,
-      "quantity": 1,
-      "image": "/src/assets/images/boot1.png",
-      "id": "9oAR_urQqoU"
-    },
-    {
-      "userId": "7DTE_Dy6FoE",
-      "productId": "2",
-      "name": "Robot Speaker",
-      "price": 1299,
-      "quantity": 2,
-      "image": "/src/assets/images/robot.png",
-      "id": "MZM2Mk6z9Og"
-    },
-    {
-      "userId": "-m0FETpo9XQ",
-      "productId": "24",
-      "name": "Fossil watch",
-      "price": 5500,
-      "quantity": 2,
-      "image": "/src/assets/images/men%20watch2.png",
-      "id": "ZJCSXn6i_4E"
-    },
-    {
-      "userId": "-m0FETpo9XQ",
-      "productId": "1",
-      "name": "Ultra 8 series",
-      "price": 1999,
-      "quantity": 3,
-      "image": "/src/assets/images/wwatch.png",
-      "id": "f-2MR-MGhZ8"
-    },
-    {
-      "userId": "-m0FETpo9XQ",
-      "productId": "8",
-      "name": "Old money watch",
-      "price": 750,
-      "quantity": 2,
-      "image": "/src/assets/images/watch.png",
-      "id": "blexNPSddOw"
-    },
-    {
-      "userId": "-m0FETpo9XQ",
-      "productId": "4",
-      "name": "Apple airpod-max",
-      "price": 5999,
-      "quantity": 1,
-      "image": "/src/assets/images/headphone.png",
-      "id": "AFEXUh55X9M"
-    },
-    {
-      "userId": "-m0FETpo9XQ",
-      "productId": "enANUlyhmzk",
-      "name": "Kreo gaming controller3",
-      "price": 3099,
-      "quantity": 1,
-      "image": "/src/assets/images/Kreo.png",
-      "id": "RWg7QCVuuVs"
-    },
-    {
-      "userId": "-m0FETpo9XQ",
-      "productId": "12",
-      "name": "Trimmer",
-      "price": 1650,
-      "quantity": 1,
-      "image": "/src/assets/images/Bombay%20Shaving%20Company.png",
-      "id": "n5YFSEMHK28"
-    },
-    {
-      "userId": "-m0FETpo9XQ",
-      "productId": "2",
-      "name": "Robot Speaker",
-      "price": 1299,
-      "quantity": 1,
-      "image": "/src/assets/images/robot.png",
-      "id": "XCF8iMIXgs0"
-    },
-    {
-      "userId": "NU8hTSiwoNk",
-      "productId": "34",
-      "name": "Iphone 16 pro (512)",
-      "price": 81000,
-      "quantity": 1,
-      "image": "/src/assets/images/16%20pro.png",
-      "id": "1h87cE-p5fY"
-    },
-    {
-      "userId": "NU8hTSiwoNk",
-      "productId": "36",
-      "name": "Apple airpod 2nd gen",
-      "price": 13000,
-      "quantity": 1,
-      "image": "/src/assets/images/Apple%20airpod%202nd.png",
-      "id": "wSu37w5q3HA"
-    },
-    {
-      "userId": "NU8hTSiwoNk",
-      "productId": "38",
-      "name": "Apple Watch 2 series",
-      "price": 12999,
-      "quantity": 1,
-      "image": "/src/assets/images/Apple%20Watch.png",
-      "id": "ElMLYuKqDZ4"
-    },
-    {
-      "userId": "NU8hTSiwoNk",
-      "productId": "51",
-      "name": "skull candy mike",
-      "price": 6999,
-      "quantity": 1,
-      "image": "/src/assets/images/Mice.png",
-      "id": "jcDZmh4nTfg"
-    },
-    {
-      "userId": "7DTE_Dy6FoE",
-      "productId": "50",
-      "name": "Macbook M5 air (16/256)",
-      "price": 110000,
-      "quantity": 1,
-      "image": "/src/assets/images/M5%20air.png",
-      "id": "pXvyyL2fr04"
-    },
-    {
-      "userId": "7DTE_Dy6FoE",
+      "userId": "Vishnu",
       "productId": "8",
       "name": "Old money watch",
       "price": 750,
       "quantity": 1,
       "image": "/src/assets/images/watch.png",
-      "id": "0OKdrCocBZA"
+      "id": "0Ljc0rfqHfI"
     },
     {
-      "userId": "7DTE_Dy6FoE",
-      "productId": "34",
-      "name": "Iphone 16 pro (512)",
-      "price": 81000,
-      "quantity": 2,
-      "image": "/src/assets/images/16%20pro.png",
-      "id": "51kuJrvyH9c"
-    },
-    {
-      "userId": "7DTE_Dy6FoE",
-      "productId": "60",
-      "name": "Light stand",
-      "price": 1899,
-      "quantity": 36,
-      "image": "/src/assets/images/stand.png",
-      "id": "sy9uMK1rSok"
-    },
-    {
-      "userId": "7DTE_Dy6FoE",
-      "productId": "1",
-      "name": "Ultra 8 series",
-      "price": 1999,
-      "quantity": 1,
-      "image": "/src/assets/images/wwatch.png",
-      "id": "M-TXbupsCRc"
-    },
-    {
-      "userId": "7DTE_Dy6FoE",
+      "userId": "Vishnu",
       "productId": "6",
       "name": "Kreo gaming keyboard",
       "price": 2399,
       "quantity": 1,
       "image": "/src/assets/images/keyboard1.png",
-      "id": "WAwt1BnLwaQ"
+      "id": "OkcYyq8SRqA"
     },
     {
-      "userId": "7DTE_Dy6FoE",
-      "productId": "10",
-      "name": "Leather Bag",
-      "price": 2000,
-      "quantity": 1,
-      "image": "/src/assets/images/bag.png",
-      "id": "Y827p41lfwM"
-    },
-    {
-      "userId": "7DTE_Dy6FoE",
-      "productId": "13",
-      "name": "Timberland Boots",
-      "price": 3000,
-      "quantity": 1,
-      "image": "/src/assets/images/boot2.png",
-      "id": "4w63BgNBs4g"
-    },
-    {
-      "userId": "6MaJJ5jUj5M",
-      "productId": "31",
-      "name": "Kreo gaming controller3",
-      "price": 3099,
-      "quantity": 1,
-      "image": "/src/assets/images/Kreo.png",
-      "id": "qivTXATq-JE"
-    },
-    {
-      "userId": "6MaJJ5jUj5M",
-      "productId": "17",
-      "name": "Hotwheels",
-      "price": 1999,
-      "quantity": 1,
-      "image": "/src/assets/images/hotwheels.png",
-      "id": "a8hmslemG9M"
-    },
-    {
-      "userId": "6MaJJ5jUj5M",
-      "productId": "26",
-      "name": "Remote car",
-      "price": 1999,
-      "quantity": 1,
-      "image": "/src/assets/images/toy%20car.png",
-      "id": "rKufGZimaVs"
-    },
-    {
-      "userId": "7DTE_Dy6FoE",
+      "userId": "Anshi",
       "productId": "3",
       "name": "Polo T-shirt",
       "price": 550,
       "quantity": 1,
       "image": "/src/assets/images/shirt.png",
-      "id": "MuHYbBqMTJ4"
-    }
-  ],
-  "wishlist": [
-    {
-      "userId": "7DTE_Dy6FoE",
-      "productId": "enANUlyhmzk",
-      "name": "Kreo gaming controller3",
-      "image": "/src/assets/images/Kreo.png",
-      "price": 3099,
-      "description": "wireless gaming controllers featuring Hall Effect joysticks and triggers to prevent stick drift and ensure precise, frictionless control. ",
-      "rating": 5,
-      "inStock": true,
-      "id": "iDAHLRen2bc"
+      "id": "mDTFrxNWZ5Y"
     },
     {
-      "userId": "7DTE_Dy6FoE",
-      "productId": "9",
-      "name": "Chappal",
-      "image": "/src/assets/images/sandle.png",
-      "price": 799,
-      "description": "Comfortable sandals for everyday outings.",
-      "rating": 4.1,
-      "inStock": true,
-      "id": "WU29mTA3hBI"
+      "userId": "Anshi",
+      "productId": "5",
+      "name": "Zara Boot",
+      "price": 2299,
+      "quantity": 1,
+      "image": "/src/assets/images/boot1.png",
+      "id": "2EYoWAXD5N4"
     },
     {
-      "userId": "7DTE_Dy6FoE",
+      "userId": "Anshi",
+      "productId": "7",
+      "name": "Jeans Cap",
+      "price": 400,
+      "quantity": 1,
+      "image": "/src/assets/images/Cap.jpg",
+      "id": "JXLMUDPcpAQ"
+    },
+    {
+      "userId": "Anshi",
+      "productId": "18",
+      "name": "Jeans",
+      "price": 899,
+      "quantity": 1,
+      "image": "/src/assets/images/jeans.png",
+      "id": "zl2sMtOxpm4"
+    },
+    {
+      "userId": "Anshi",
+      "productId": "53",
+      "name": "Nike Air force 1",
+      "price": 2399,
+      "quantity": 1,
+      "image": "/src/assets/images/Nike.png",
+      "id": "wha7zDgpOw8"
+    },
+    {
+      "userId": "Anshi",
+      "productId": "25",
+      "name": "Sunglass for men",
+      "price": 599,
+      "quantity": 1,
+      "image": "/src/assets/images/mens%20glass.png",
+      "id": "0CenWtD6MuY"
+    },
+    {
+      "userId": "Vishnu",
       "productId": "2",
       "name": "Robot Speaker",
-      "image": "/src/assets/images/robot.png",
       "price": 1299,
-      "description": "Interactive robot toy for imaginative play.",
-      "rating": 5,
-      "inStock": true,
-      "id": "bzXS84AkwPg"
+      "quantity": 1,
+      "image": "/src/assets/images/robot.png",
+      "id": "4jacXvraVZ8"
+    },
+    {
+      "userId": "Vishnu",
+      "productId": "3",
+      "name": "Polo T-shirt",
+      "price": 550,
+      "quantity": 1,
+      "image": "/src/assets/images/shirt.png",
+      "id": "vJXtelW0gLU"
+    },
+    {
+      "userId": "Vishnu",
+      "productId": "4",
+      "name": "Apple airpod-max",
+      "price": 5999,
+      "quantity": 1,
+      "image": "/src/assets/images/headphone.png",
+      "id": "zLVbJKAEowI"
+    },
+    {
+      "userId": "Vishnu",
+      "productId": "5",
+      "name": "Zara Boot",
+      "price": 2299,
+      "quantity": 1,
+      "image": "/src/assets/images/boot1.png",
+      "id": "fLNz2uqIijk"
     }
   ],
+  "wishlist": [],
   "orders": [
     {
       "products": [
         {
-          "userId": "7DTE_Dy6FoE",
-          "productId": "6",
-          "name": "Kreo gaming keyboard",
-          "price": 2399,
-          "quantity": 1,
-          "image": "/src/assets/images/keyboard1.png",
-          "id": "WAwt1BnLwaQ"
-        },
-        {
-          "userId": "7DTE_Dy6FoE",
-          "productId": "4",
-          "name": "Apple airpod-max",
-          "price": 5999,
-          "quantity": 1,
-          "image": "/src/assets/images/headphone.png",
-          "id": "HcVVWKg2FeA"
-        },
-        {
-          "userId": "7DTE_Dy6FoE",
+          "userId": "Vishnu",
           "productId": "8",
           "name": "Old money watch",
           "price": 750,
           "quantity": 1,
           "image": "/src/assets/images/watch.png",
-          "id": "0OKdrCocBZA"
+          "id": "0Ljc0rfqHfI"
         },
         {
-          "userId": "7DTE_Dy6FoE",
-          "productId": "10",
-          "name": "Leather Bag",
-          "price": 2000,
+          "userId": "Vishnu",
+          "productId": "6",
+          "name": "Kreo gaming keyboard",
+          "price": 2399,
           "quantity": 1,
-          "image": "/src/assets/images/bag.png",
-          "id": "Y827p41lfwM"
-        },
-        {
-          "userId": "7DTE_Dy6FoE",
-          "productId": "13",
-          "name": "Timberland Boots",
-          "price": 3000,
-          "quantity": 1,
-          "image": "/src/assets/images/boot2.png",
-          "id": "4w63BgNBs4g"
+          "image": "/src/assets/images/keyboard1.png",
+          "id": "OkcYyq8SRqA"
         }
       ],
-      "orderNumber": "ORD-1795760010967",
+      "orderNumber": "ORD-1796358369548",
       "shippingInformation": {
         "address": "kailasam nivas, kallikudam ,perumugham road ,feroke kozhikode",
         "city": "ramanattukara",
         "zip": "673631"
       },
       "paymentMethod": "cod",
-      "totalPrice": 14148,
-      "userId": "7DTE_Dy6FoE",
-      "createdAt": "2026-11-27T06:13:30.967Z",
-      "id": "1Jrxs3LsD8M",
-      "status": "delivered"
+      "totalPrice": 3149,
+      "userId": "Vishnu",
+      "createdAt": "2026-12-04T04:26:09.548Z",
+      "id": "2ZruLwVZPkQ"
     },
     {
       "products": [
         {
-          "userId": "6MaJJ5jUj5M",
-          "productId": "31",
-          "name": "Kreo gaming controller3",
-          "price": 3099,
-          "quantity": 1,
-          "image": "/src/assets/images/Kreo.png",
-          "id": "qivTXATq-JE"
-        },
-        {
-          "userId": "6MaJJ5jUj5M",
-          "productId": "17",
-          "name": "Hotwheels",
-          "price": 1999,
-          "quantity": 1,
-          "image": "/src/assets/images/hotwheels.png",
-          "id": "a8hmslemG9M"
-        },
-        {
-          "userId": "6MaJJ5jUj5M",
-          "productId": "26",
-          "name": "Remote car",
-          "price": 1999,
-          "quantity": 1,
-          "image": "/src/assets/images/toy%20car.png",
-          "id": "rKufGZimaVs"
-        }
-      ],
-      "orderNumber": "ORD-1795760112039",
-      "shippingInformation": {
-        "address": "kailasam nivas, kallikudam ,perumugham road ,feroke kozhikode",
-        "city": "ramanattukara",
-        "zip": "673631"
-      },
-      "paymentMethod": "cod",
-      "totalPrice": 7097,
-      "userId": "6MaJJ5jUj5M",
-      "createdAt": "2026-11-27T06:15:12.039Z",
-      "id": "q2LUtscOswA",
-      "status": "delivered"
-    },
-    {
-      "products": [
-        {
-          "userId": "7DTE_Dy6FoE",
+          "userId": "Anshi",
           "productId": "3",
           "name": "Polo T-shirt",
           "price": 550,
           "quantity": 1,
           "image": "/src/assets/images/shirt.png",
-          "id": "MuHYbBqMTJ4"
+          "id": "mDTFrxNWZ5Y"
         },
         {
-          "userId": "7DTE_Dy6FoE",
+          "userId": "Anshi",
           "productId": "5",
           "name": "Zara Boot",
           "price": 2299,
           "quantity": 1,
           "image": "/src/assets/images/boot1.png",
-          "id": "9oAR_urQqoU"
+          "id": "2EYoWAXD5N4"
+        },
+        {
+          "userId": "Anshi",
+          "productId": "7",
+          "name": "Jeans Cap",
+          "price": 400,
+          "quantity": 1,
+          "image": "/src/assets/images/Cap.jpg",
+          "id": "JXLMUDPcpAQ"
+        },
+        {
+          "userId": "Anshi",
+          "productId": "18",
+          "name": "Jeans",
+          "price": 899,
+          "quantity": 1,
+          "image": "/src/assets/images/jeans.png",
+          "id": "zl2sMtOxpm4"
+        },
+        {
+          "userId": "Anshi",
+          "productId": "53",
+          "name": "Nike Air force 1",
+          "price": 2399,
+          "quantity": 1,
+          "image": "/src/assets/images/Nike.png",
+          "id": "wha7zDgpOw8"
+        },
+        {
+          "userId": "Anshi",
+          "productId": "25",
+          "name": "Sunglass for men",
+          "price": 599,
+          "quantity": 1,
+          "image": "/src/assets/images/mens%20glass.png",
+          "id": "0CenWtD6MuY"
         }
       ],
-      "orderNumber": "ORD-1795851328882",
+      "orderNumber": "ORD-1796358431964",
       "shippingInformation": {
         "address": "kailasam nivas, kallikudam ,perumugham road ,feroke kozhikode",
         "city": "ramanattukara",
         "zip": "673631"
       },
       "paymentMethod": "cod",
-      "totalPrice": 2849,
-      "userId": "7DTE_Dy6FoE",
-      "createdAt": "2026-11-28T07:35:28.882Z",
-      "id": "0U92Nk-t8As",
-      "status": "cancelled"
+      "totalPrice": 7146,
+      "userId": "Anshi",
+      "createdAt": "2026-12-04T04:27:11.964Z",
+      "id": "79Wo5OTf5wo"
+    },
+    {
+      "products": [
+        {
+          "userId": "Vishnu",
+          "productId": "2",
+          "name": "Robot Speaker",
+          "price": 1299,
+          "quantity": 1,
+          "image": "/src/assets/images/robot.png",
+          "id": "4jacXvraVZ8"
+        },
+        {
+          "userId": "Vishnu",
+          "productId": "3",
+          "name": "Polo T-shirt",
+          "price": 550,
+          "quantity": 1,
+          "image": "/src/assets/images/shirt.png",
+          "id": "vJXtelW0gLU"
+        },
+        {
+          "userId": "Vishnu",
+          "productId": "4",
+          "name": "Apple airpod-max",
+          "price": 5999,
+          "quantity": 1,
+          "image": "/src/assets/images/headphone.png",
+          "id": "zLVbJKAEowI"
+        },
+        {
+          "userId": "Vishnu",
+          "productId": "5",
+          "name": "Zara Boot",
+          "price": 2299,
+          "quantity": 1,
+          "image": "/src/assets/images/boot1.png",
+          "id": "fLNz2uqIijk"
+        }
+      ],
+      "orderNumber": "ORD-1796358752546",
+      "shippingInformation": {
+        "address": "kailasam nivas, kallikudam ,perumugham road ,feroke kozhikode",
+        "city": "ramanattukara",
+        "zip": "673631"
+      },
+      "paymentMethod": "cod",
+      "totalPrice": 10147,
+      "userId": "Vishnu",
+      "createdAt": "2026-12-04T04:32:32.546Z",
+      "id": "suHQshpMkCg"
     }
   ],
   "categories": [

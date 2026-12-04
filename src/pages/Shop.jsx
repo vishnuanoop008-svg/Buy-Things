@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
-import ProductCard from '../components/productCard';
+import ProductCard from '../components/ProductCard';
 
 const PRODUCTS_PER_PAGE = 10;
 

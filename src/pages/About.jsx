@@ -10,7 +10,7 @@ import {
 const About = () => {
   return (
     <main className="min-h-screen bg-[#f5f7f5] pt-28 text-[#173b32]">
-      {/* Hero */}
+      
       <section className="bg-[#e5f0e9] px-5 py-16 text-center md:py-20">
         <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-emerald-700">
           Shop smarter · Live better
@@ -24,7 +24,7 @@ const About = () => {
         </p>
       </section>
 
-      {/* Who we are */}
+    
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-16">
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2">
           <div>
@@ -62,7 +62,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* Mission and vision */}
+      
       <section className="border-y border-gray-200 bg-white px-5 py-14 md:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2">
           <div className="rounded-xl border border-gray-200 border-t-4 border-t-emerald-700 bg-[#f8faf8] p-7 transition hover:shadow-md md:p-8">
@@ -85,7 +85,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* Why choose us */}
+      
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-16">
         <div className="mb-10 text-center">
           <p className="mb-2 text-sm font-bold uppercase tracking-wider text-emerald-700">
@@ -121,7 +121,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* Call to action */}
+     
       <section className="bg-[#e5f0e9] px-5 py-14 text-center md:py-16">
         <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
           Start your shopping journey

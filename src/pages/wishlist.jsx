@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
 import { clearWishlist } from '../redux/wishlistSlice';
-import ProductCard from '../components/productCard';
+import ProductCard from '../components/ProductCard';
 
 const Wishlist = () => {
   const dispatch = useDispatch();

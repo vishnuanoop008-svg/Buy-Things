@@ -1,27 +1,27 @@
-
-import React from 'react';
-
 const Modal = ({ isModalOpen, setIsModalOpen, children }) => {
-
   if (!isModalOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50">
-
-      <div className="relative bg-white rounded-lg shadow-lg p-6 w-full max-w-md mx-4">
-
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) {
+          setIsModalOpen(false);
+        }
+      }}
+    >
+      <div className="relative mx-4 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
         <button
           type="button"
-          className="absolute top-2 right-4 text-gray-500 text-3xl"
+          aria-label="Close login dialog"
+          className="absolute right-4 top-2 text-3xl leading-none text-gray-500 transition hover:text-gray-800"
           onClick={() => setIsModalOpen(false)}
         >
           &times;
         </button>
 
         {children}
-
       </div>
-
     </div>
   );
 };

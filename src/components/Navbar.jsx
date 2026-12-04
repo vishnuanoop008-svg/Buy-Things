@@ -7,7 +7,7 @@ import {
 } from 'react-icons/fa';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 
 import Login from './Login';
 import Register from './Register';
@@ -127,7 +127,7 @@ const Navbar = () => {
           BUY THINGS<span className="text-emerald-700">.</span>
         </Link>
 
-        {/* Desktop search, aligned to the right before the icons */}
+        {/* Desktop search */}
         <div className="hidden min-w-0 flex-1 justify-end md:flex">
           <SearchForm
             search={search}

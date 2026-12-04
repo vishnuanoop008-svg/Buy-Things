@@ -16,15 +16,19 @@ export const loginAdmin = createAsyncThunk(
   async ({ email, password }, { rejectWithValue }) => {
     try {
       const users = await loginAdminRequest(email);
+
       const admin = users.find(
-        user => user.password === password && user.role === 'admin'
+        (user) =>
+          user.password === password &&
+          user.role === 'admin'
       );
 
       if (!admin) {
-        return rejectWithValue('Invalid admin email or password.');
+        return rejectWithValue('Invalid email or password.');
       }
 
-      const { password: ignoredPassword, ...safeAdmin } = admin;
+      // Do not keep the password in the Redux admin state or local storage.
+      const { password: removedPassword, ...safeAdmin } = admin;
       return safeAdmin;
     } catch {
       return rejectWithValue('Could not connect to the server.');
@@ -40,15 +44,15 @@ const adminSlice = createSlice({
     error: null,
   },
   reducers: {
-    logoutAdmin: state => {
+    logoutAdmin: (state) => {
       state.admin = null;
       state.error = null;
       localStorage.removeItem('adminUser');
     },
   },
-  extraReducers: builder => {
+  extraReducers: (builder) => {
     builder
-      .addCase(loginAdmin.pending, state => {
+      .addCase(loginAdmin.pending, (state) => {
         state.loading = true;
         state.error = null;
       })

@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import ProductCard from '../components/productCard';
+import ProductCard from '../components/ProductCard';
 
 const FilterData = () => {
   const filterProducts = useSelector(

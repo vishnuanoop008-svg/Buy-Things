@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 
 import AdminTable from '../components/AdminTable';
 
 const USERS_URL = 'http://localhost:5000/users';
+const CUSTOMERS_PER_PAGE = 10;
 
 const Customers = () => {
   const [customers, setCustomers] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
   const [error, setError] = useState('');
@@ -19,14 +22,18 @@ const Customers = () => {
         const { data } = await axios.get(USERS_URL);
 
         if (isMounted) {
-          // Admin accounts are not included in customer totals or actions.
+          
           setCustomers(data.filter((user) => user.role !== 'admin'));
           setError('');
         }
       } catch {
-        if (isMounted) setError('Could not load customers.');
+        if (isMounted) {
+          setError('Could not load customers.');
+        }
       } finally {
-        if (isMounted) setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
@@ -37,14 +44,44 @@ const Customers = () => {
     };
   }, []);
 
+  const filteredCustomers = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase();
+
+    if (!query) return customers;
+
+    return customers.filter((customer) =>
+      [customer.name, customer.email, customer.id, customer.role]
+        .some((value) => String(value ?? '').toLowerCase().includes(query))
+    );
+  }, [customers, searchTerm]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredCustomers.length / CUSTOMERS_PER_PAGE)
+  );
+  const startIndex = (currentPage - 1) * CUSTOMERS_PER_PAGE;
+  const paginatedCustomers = filteredCustomers.slice(
+    startIndex,
+    startIndex + CUSTOMERS_PER_PAGE
+  );
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm]);
+
+  useEffect(() => {
+    setCurrentPage((page) => Math.min(page, totalPages));
+  }, [totalPages]);
+
   const toggleBlock = async (customer) => {
     const isBlocked = Boolean(customer.blocked);
+
     setUpdatingId(customer.id);
     setError('');
 
     try {
       const { data: updatedCustomer } = await axios.patch(
-        `${USERS_URL}/${customer.id}`,
+        `${USERS_URL}/${encodeURIComponent(customer.id)}`,
         { blocked: !isBlocked }
       );
 
@@ -56,9 +93,7 @@ const Customers = () => {
         )
       );
     } catch {
-      setError(
-        `Could not ${isBlocked ? 'unblock' : 'block'} this customer.`
-      );
+      setError(`Could not ${isBlocked ? 'unblock' : 'block'} this customer.`);
     } finally {
       setUpdatingId(null);
     }
@@ -158,6 +193,18 @@ const Customers = () => {
         ))}
       </div>
 
+      <label className="mt-6 block max-w-md">
+        <span className="sr-only">Search customers</span>
+        <input
+          type="search"
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          placeholder="Search by name, email, ID, or role..."
+          aria-label="Search customers"
+          className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-[#173b32] shadow-sm outline-none placeholder:text-gray-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
+        />
+      </label>
+
       {error && (
         <p className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
@@ -167,13 +214,60 @@ const Customers = () => {
       {loading ? (
         <p className="mt-6 text-gray-600">Loading customers…</p>
       ) : (
-        <div className="mt-6">
-          <AdminTable
-            columns={columns}
-            rows={customers}
-            emptyMessage="No customers found."
-          />
-        </div>
+        <>
+          <div className="mt-6">
+            <AdminTable
+              columns={columns}
+              rows={paginatedCustomers}
+              emptyMessage={
+                searchTerm.trim()
+                  ? 'No customers match your search.'
+                  : 'No customers found.'
+              }
+            />
+          </div>
+
+          {filteredCustomers.length > 0 && (
+            <div className="mt-5 flex flex-col items-center justify-between gap-3 sm:flex-row">
+              <p className="text-sm text-gray-600">
+                Showing {startIndex + 1}–
+                {Math.min(
+                  startIndex + CUSTOMERS_PER_PAGE,
+                  filteredCustomers.length
+                )}{' '}
+                of {filteredCustomers.length} customers
+              </p>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCurrentPage((page) => Math.max(page - 1, 1))
+                  }
+                  disabled={currentPage === 1}
+                  className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-[#173b32] hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Previous
+                </button>
+
+                <span className="text-sm text-gray-600">
+                  Page {currentPage} of {totalPages}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCurrentPage((page) => Math.min(page + 1, totalPages))
+                  }
+                  disabled={currentPage === totalPages}
+                  className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-[#173b32] hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          )}
+        </>
       )}
     </section>
   );

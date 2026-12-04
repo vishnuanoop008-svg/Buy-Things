@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import axios from 'axios';
 import { useSelector } from 'react-redux';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 
 const USERS_API_URL = 'http://localhost:5000/users';
 
 const AdminProfile = () => {
-  const admin = useSelector(state => state.admin?.admin);
+  const admin = useSelector((state) => state.admin?.admin);
 
+  const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [saving, setSaving] = useState(false);
 
-  const handleSubmit = async event => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     if (!admin?.id) {
@@ -35,14 +36,20 @@ const AdminProfile = () => {
     try {
       await axios.patch(
         `${USERS_API_URL}/${encodeURIComponent(admin.id)}`,
-        { password: newPassword }
+        {
+          currentPassword,
+          newPassword,
+        }
       );
 
+      setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
       toast.success('Admin password updated.');
-    } catch {
-      toast.error('Could not update the password.');
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message || 'Could not update the password.'
+      );
     } finally {
       setSaving(false);
     }
@@ -103,6 +110,23 @@ const AdminProfile = () => {
           <h2 className="text-xl font-bold">Update password</h2>
 
           <label
+            htmlFor="admin-current-password"
+            className="mt-4 block text-sm font-medium text-gray-700"
+          >
+            Current password
+          </label>
+          <input
+            id="admin-current-password"
+            type="password"
+            value={currentPassword}
+            onChange={(event) => setCurrentPassword(event.target.value)}
+            autoComplete="current-password"
+            required
+            placeholder="Enter your current password"
+            className={inputClass}
+          />
+
+          <label
             htmlFor="admin-new-password"
             className="mt-4 block text-sm font-medium text-gray-700"
           >
@@ -112,7 +136,7 @@ const AdminProfile = () => {
             id="admin-new-password"
             type="password"
             value={newPassword}
-            onChange={event => setNewPassword(event.target.value)}
+            onChange={(event) => setNewPassword(event.target.value)}
             autoComplete="new-password"
             minLength={8}
             required
@@ -130,7 +154,7 @@ const AdminProfile = () => {
             id="admin-confirm-password"
             type="password"
             value={confirmPassword}
-            onChange={event => setConfirmPassword(event.target.value)}
+            onChange={(event) => setConfirmPassword(event.target.value)}
             autoComplete="new-password"
             minLength={8}
             required

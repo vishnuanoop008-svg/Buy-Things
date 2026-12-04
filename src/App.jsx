@@ -8,7 +8,7 @@ import {
   useNavigate,
 } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { ToastContainer } from 'react-toastify';
+import { Toaster } from 'react-hot-toast';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -42,6 +42,16 @@ import Categories from './admin/pages/Categories';
 import TrashBin from './admin/pages/TrashBin';
 import Messages from './admin/pages/Messages';
 import AdminProfile from './admin/pages/AdminProfile';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 
 function LoginModalRoute() {
   const dispatch = useDispatch();
@@ -85,11 +95,9 @@ function AppContent({ order, setOrder }) {
       );
     };
 
-    // Add an entry so Back can be handled while the admin is signed in.
     addAdminHistoryEntry();
 
     const handleBrowserBack = () => {
-      // Restore an admin history entry, then show the dashboard.
       addAdminHistoryEntry();
       navigate('/admin', { replace: true });
     };
@@ -106,7 +114,7 @@ function AppContent({ order, setOrder }) {
       {!isAdminPath && <Navbar />}
 
       <Routes>
-        {/* Customer-facing public pages */}
+       
         <Route path="/login" element={<LoginModalRoute />} />
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
@@ -115,7 +123,7 @@ function AppContent({ order, setOrder }) {
         <Route path="/filter-data" element={<FilterData />} />
         <Route path="/contact" element={<Contact />} />
 
-        {/* Customer-facing protected pages */}
+       
         <Route element={<ProtectedRoute />}>
           <Route path="/cart" element={<Cart />} />
           <Route path="/wishlist" element={<Wishlist />} />
@@ -140,10 +148,10 @@ function AppContent({ order, setOrder }) {
           />
         </Route>
 
-        {/* Admin sign-in */}
+        
         <Route path="/admin/login" element={<AdminLogin />} />
 
-        {/* Protected admin pages */}
+       
         <Route element={<AdminRoute />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
@@ -161,7 +169,7 @@ function AppContent({ order, setOrder }) {
       </Routes>
 
       {!isAdminPath && <Footer />}
-      <ToastContainer position="top-right" autoClose={2500} />
+      <Toaster position="top-right" />
     </>
   );
 }
@@ -171,6 +179,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <AppContent order={order} setOrder={setOrder} />
     </BrowserRouter>
   );

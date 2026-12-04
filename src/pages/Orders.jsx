@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import axios from 'axios';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 
 const ORDERS_URL = 'http://localhost:5000/orders';
 
@@ -88,9 +88,7 @@ const Orders = () => {
       );
 
       await Promise.all(
-        userOrders.map((order) =>
-          axios.delete(`${ORDERS_URL}/${order.id}`)
-        )
+        userOrders.map((order) => axios.delete(`${ORDERS_URL}/${order.id}`))
       );
 
       setOrders((currentOrders) =>
@@ -196,19 +194,18 @@ const Orders = () => {
                       {status}
                     </span>
 
-                    {status !== 'cancelled' &&
-                      status !== 'delivered' && (
-                        <button
-                          type="button"
-                          onClick={() => handleCancelOrder(order)}
-                          disabled={cancellingId === order.id}
-                          className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
-                        >
-                          {cancellingId === order.id
-                            ? 'Cancelling…'
-                            : 'Cancel order'}
-                        </button>
-                      )}
+                    {status !== 'cancelled' && status !== 'delivered' && (
+                      <button
+                        type="button"
+                        onClick={() => handleCancelOrder(order)}
+                        disabled={cancellingId === order.id}
+                        className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {cancellingId === order.id
+                          ? 'Cancelling…'
+                          : 'Cancel order'}
+                      </button>
+                    )}
                   </div>
                 </div>
 

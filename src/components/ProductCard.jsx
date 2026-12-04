@@ -2,7 +2,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { FaHeart, FaRegHeart, FaStar } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 
 import { addToCart, clearCartState } from '../redux/cartSlice';
 import { logout } from '../redux/authSlice';
@@ -22,8 +22,7 @@ const ProductCard = ({ product }) => {
   const productId = product.productId ?? product.id;
 
   const wishlistProduct = wishlistItems.find(
-    (item) =>
-      String(item.productId ?? item.id) === String(productId)
+    (item) => String(item.productId ?? item.id) === String(productId)
   );
 
   const isWishlisted = Boolean(wishlistProduct);
@@ -87,7 +86,6 @@ const ProductCard = ({ product }) => {
         currentUser.status === 'blocked';
 
       if (isBlocked) {
-        
         dispatch(clearCartState());
         dispatch(resetWishlist());
         toast.error('Your account has been blocked. You can no longer shop.');
@@ -98,7 +96,6 @@ const ProductCard = ({ product }) => {
       toast.success('Product added to cart successfully!');
     } catch (error) {
       if (error.response?.status === 404) {
-       
         dispatch(clearCartState());
         dispatch(resetWishlist());
         toast.error('Your account could not be found. Please log in again.');
@@ -144,7 +141,6 @@ const ProductCard = ({ product }) => {
 
       <div className="p-3">
         <h3 className="truncate text-sm font-semibold">{product.name}</h3>
-
         <p className="mt-1 text-sm text-gray-600">₹{product.price}</p>
 
         <div

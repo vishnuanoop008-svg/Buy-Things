@@ -2,7 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 
 import {
   logout,
@@ -19,6 +19,10 @@ const Profile = () => {
 
   const [address, setAddress] = useState(user?.address ?? '');
   const [savingAddress, setSavingAddress] = useState(false);
+  const [savingPassword, setSavingPassword] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   const userUrl = user?.id
     ? `http://localhost:5000/users/${encodeURIComponent(user.id)}`
@@ -29,7 +33,10 @@ const Profile = () => {
     dispatch(resetWishlist());
     dispatch(logout());
     dispatch(closeAuthModal());
-    navigate('/');
+
+    navigate('/', { replace: true });
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+
     toast.success('Logged out successfully!');
   };
 
@@ -53,6 +60,45 @@ const Profile = () => {
       toast.error('Could not update your address.');
     } finally {
       setSavingAddress(false);
+    }
+  };
+
+  const handlePasswordSubmit = async (event) => {
+    event.preventDefault();
+
+    if (!userUrl) {
+      toast.error('Please sign in again.');
+      return;
+    }
+
+    if (newPassword.length < 8) {
+      toast.error('Your new password must be at least 8 characters.');
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      toast.error('The passwords do not match.');
+      return;
+    }
+
+    setSavingPassword(true);
+
+    try {
+      await axios.patch(userUrl, {
+        currentPassword,
+        newPassword,
+      });
+
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      toast.success('Password updated successfully.');
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message || 'Could not update your password.'
+      );
+    } finally {
+      setSavingPassword(false);
     }
   };
 
@@ -123,6 +169,74 @@ const Profile = () => {
             className="mt-4 rounded-lg bg-emerald-800 px-5 py-2.5 font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {savingAddress ? 'Saving…' : 'Save address'}
+          </button>
+        </form>
+
+        <form
+          onSubmit={handlePasswordSubmit}
+          className="mt-8 border-t border-gray-200 pt-6"
+        >
+          <h2 className="text-xl font-bold">Update password</h2>
+
+          <label
+            htmlFor="profile-current-password"
+            className="mt-4 block text-sm font-medium text-gray-700"
+          >
+            Current password
+          </label>
+          <input
+            id="profile-current-password"
+            type="password"
+            value={currentPassword}
+            onChange={(event) => setCurrentPassword(event.target.value)}
+            autoComplete="current-password"
+            required
+            placeholder="Enter your current password"
+            className={inputClass}
+          />
+
+          <label
+            htmlFor="profile-new-password"
+            className="mt-4 block text-sm font-medium text-gray-700"
+          >
+            New password
+          </label>
+          <input
+            id="profile-new-password"
+            type="password"
+            value={newPassword}
+            onChange={(event) => setNewPassword(event.target.value)}
+            autoComplete="new-password"
+            minLength={8}
+            required
+            placeholder="Enter new password"
+            className={inputClass}
+          />
+
+          <label
+            htmlFor="profile-confirm-password"
+            className="mt-4 block text-sm font-medium text-gray-700"
+          >
+            Confirm new password
+          </label>
+          <input
+            id="profile-confirm-password"
+            type="password"
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+            autoComplete="new-password"
+            minLength={8}
+            required
+            placeholder="Confirm new password"
+            className={inputClass}
+          />
+
+          <button
+            type="submit"
+            disabled={savingPassword}
+            className="mt-5 rounded-lg bg-emerald-800 px-5 py-2.5 font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {savingPassword ? 'Updating…' : 'Update password'}
           </button>
         </form>
 
